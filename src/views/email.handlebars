@@ -5,13 +5,20 @@
 <style>
 b { color: #79965f; font-size: 11pt; font-family: Verdana, Arial, Helvetica; font-weight: bold; display: block; padding-left: 6px; }
 blockquote img { border: 1px outset black; display: block; max-width: 800px; }
-blockquote { background-color: white; width: 600px; border: 12px solid white; }
+blockquote img.panel { display: inline-block; width: 32%; min-width: 260px; max-width: 416px; }
+blockquote { background-color: white; max-width: 1280px; border: 12px solid white; }
 </style>
 </head>
 <body><blockquote>
 {{#each attachments}}
 <br /><b><div>{{this.description}}</div></b>
-  {{#if this.link}}
+  {{#if this.multiple}}
+<a href="{{this.link}}">
+    {{#each this.panels}}
+<img class="panel" width="416" alt="{{../description}}" src="cid:{{this.cid}}">
+    {{/each}}
+</a>
+  {{else if this.link}}
 <a href="{{this.link}}"><img alt="{{this.description}}" src="cid:{{this.cid}}"></a>
   {{else}}
 <img alt="{{this.description}}" src="cid:{{this.cid}}">

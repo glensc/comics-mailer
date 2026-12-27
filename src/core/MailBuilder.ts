@@ -45,24 +45,33 @@ export class MailBuilder {
       subject: subject.replace("{{date}}", formattedDate),
       attachments,
       context: {
-        attachments: Array.from(this.formatAttachments(attachments)),
+        attachments: this.formatAttachments(attachments),
         ...context,
       },
       ...options,
     };
   }
 
-  private* formatAttachments(attachments: Attachment[]) {
+  /**
+   * Consecutive attachments with the same link are panels of one comic.
+   */
+  private formatAttachments(attachments: Attachment[]) {
+    const comics: { description: string; link?: string; cid?: string; panels: { cid?: string }[] }[] = [];
+
     for (const attachment of attachments) {
       const { description } = (attachment as any);
       const { link } = (attachment as any);
       const { cid } = attachment;
 
-      yield {
-        description,
-        link,
-        cid,
-      };
+      const previous = comics[comics.length - 1];
+      if (link && previous?.link === link) {
+        previous.panels.push({ cid });
+        continue;
+      }
+
+      comics.push({ description, link, cid, panels: [{ cid }] });
     }
+
+    return comics.map(comic => ({ ...comic, multiple: comic.panels.length > 1 }));
   }
 }

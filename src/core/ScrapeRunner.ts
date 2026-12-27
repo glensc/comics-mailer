@@ -32,14 +32,14 @@ export class ScrapeRunner {
   }
 
   private async scrape(scrapers: ScraperInterface[]) {
-    const collected = [];
+    const collected: Comic[] = [];
     const promises = Promise.all(Array.from(this.prepare(scrapers)));
     for await (const comic of await promises) {
       if (!comic) {
         continue;
       }
 
-      collected.push(comic);
+      collected.push(...[comic].flat());
     }
 
     return collected;
