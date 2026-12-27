@@ -14,8 +14,8 @@ export class Scraper {
     return response.text();
   }
 
-  public createParser(html: string): Document {
-    const dom = new JSDOM(html);
+  public createParser(content: string, contentType = "text/html"): Document {
+    const dom = new JSDOM(content, { contentType });
 
     return dom.window.document;
   }
