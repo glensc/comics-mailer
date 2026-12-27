@@ -1,4 +1,5 @@
 import { CyanideScraper } from "../scrapers/CyanideScraper.ts";
+import { MrLovensteinScraper } from "../scrapers/MrLovensteinScraper.ts";
 import { OglafScraper } from "../scrapers/OglafScraper.ts";
 import { TurnoffScraper } from "../scrapers/TurnoffScraper.ts";
 import { WumoScraper } from "../scrapers/WumoScraper.ts";
@@ -10,4 +11,5 @@ export default [
   new WumoScraper(),
   new XkcdScraper(),
   new CyanideScraper(),
+  new MrLovensteinScraper(),
 ];
